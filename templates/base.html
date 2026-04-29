@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <h1><a href="/">🎵Groupie Tracker</a></h1>
+    <form action="/search"method="GET" class="search-box">
+        <input type="text" name="q" placeholder="Search artist...">
+        <button type="submit">Search</button>
+    </form>
+</header>
+<main>
+    {{template "content".}}
+</main>
+<footer>
+    <p>© 2026 Groupie Tracker</p>
+</footer>
+</body>
+</html>
