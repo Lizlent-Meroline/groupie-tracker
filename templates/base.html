@@ -3,20 +3,35 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Groupie Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search: {{.Query}} — Groupie Tracker</title>
     <link rel="stylesheet" href="static/style.css">
 </head>
 <body>
 
-<header class="navbar">
-    <h1><a href="/">🎵Groupie Tracker</a></h1>
-    <form action="/search"method="GET" class="search-box">
-        <input type="text" name="q" placeholder="Search artist...">
+<header>
+    <a href="/" class="back">← Home</a>
+    <h1>Results for "{{.Query}}"</h1>
+    <form action="/search"method="GET" class="search-form">
+        <input type="text" name="q" value="{{.Query}}" placeholder="Search artist...">
         <button type="submit">Search</button>
     </form>
 </header>
-<main>
-    {{template "content".}}
+<main class="card-grid">
+    {{if .Results}}
+        {{range .Results}}
+        <a href="/artist?id={{.ID}}" class="card">
+            <img src="{{.Image}}" alt="{{.Name}}" loading="lazy"/>
+            <div class="card-body">
+                <h2>{{.Name}}</h2>
+                <p>Since {{.CreationDate}}</p>
+                <p class="members">{{range .Member}}{{.}} &nbsp;{{end}}</p>
+            </div>
+        </a>
+        {{end}}
+    {{else}}
+        <p class="empty">No artists matched "{{.Query}}"</p>
+    {{end}}
 </main>
 <footer>
     <p>© 2026 Groupie Tracker</p>
