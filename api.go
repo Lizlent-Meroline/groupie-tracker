@@ -21,3 +21,10 @@ func FetchJSON(url string, target interface{}) error {
 	}
 	return json.NewDecoder(resp.Body).Decode(target)
 }
+
+// GetArtists() API call
+func GetArtists() ([]Artist, error) {
+	var data []Artist
+	err := FetchJSON(baseURL+"artists", &data)
+	return data, err
+}
