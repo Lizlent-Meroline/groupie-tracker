@@ -1,0 +1,162 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0b0f0d;
+  color: #e6f4ec;
+  min-height: 100vh;
+}
+
+header {
+  background: #111917;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #2ecc71;
+}
+
+header h1 { font-size: 1.6rem; color: #2ecc71; flex: 1; }
+
+.search-form { display: flex; gap: 0.5rem; }
+
+.search-form input {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #1f2e28;
+  background: #141d1a;
+  color: #e6f4ec;
+  width: 260px;
+}
+
+.search-form button, .btn {
+  padding: 0.5rem 1.2rem;
+  background: #2ecc71;
+  color: #0b0f0d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.search-form button:hover, .btn:hover { background: #27ae60; }
+
+.back { color: #2ecc71; text-decoration: none; font-weight: 600; }
+.back:hover { text-decoration: underline; }
+
+/* Card grid */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.card {
+  background: #111917;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #1f2e28;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(46, 204, 113, 0.25);
+}
+
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+.card-body { padding: 0.8rem; }
+
+.card-body h2 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  color: #2ecc71;
+}
+
+.card-body p { font-size: 0.8rem; color: #9bb8a8; }
+
+.members { font-size: 0.75rem !important; margin-top: 0.3rem; }
+
+/* Detail page */
+.detail {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.detail-img {
+  width: 100%;
+  border-radius: 10px;
+  grid-row: 1 / 4;
+}
+
+.info-block {
+  background: #111917;
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+
+.info-block h2 {
+  color: #2ecc71;
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+}
+
+table { width: 100%; border-collapse: collapse; }
+
+th, td {
+  padding: 0.5rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #1f2e28;
+  font-size: 0.9rem;
+}
+
+th { color: #9bb8a8; width: 40%; }
+
+.concerts td:first-child { text-transform: capitalize; }
+
+ul { list-style: none; }
+
+ul li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid #1f2e28;
+  font-size: 0.9rem;
+}
+
+ul li:last-child { border-bottom: none; }
+
+/* Error page */
+.error-page {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.error-page h2 { font-size: 5rem; color: #2ecc71; }
+
+.error-page p {
+  font-size: 1.2rem;
+  margin: 1rem 0 2rem;
+  color: #9bb8a8;
+}
+
+.empty {
+  color: #9bb8a8;
+  padding: 2rem;
+  grid-column: 1/-1;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .detail { grid-template-columns: 1fr; }
+  .detail-img { grid-row: auto; }
+}
