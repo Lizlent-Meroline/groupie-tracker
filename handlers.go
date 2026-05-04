@@ -56,4 +56,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "error fetching relations", 500)
 		return
 	}
+
+	// --- call service; from services.go ---
+
+	details, err := BuildArtistDetails(id, artists, locations, dates, relations)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusNotFound)
+		return
+	}
 }
