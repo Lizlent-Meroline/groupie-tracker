@@ -30,4 +30,30 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+
+	// --- fetch raw data ---
+
+	artists, err := GetArtists()
+	if err != nil {
+		http.Error(w, "error fetching artists", 500)
+		return
+	}
+
+	locations, err := GetLocations()
+	if err != nil {
+		http.Error(w, "error fetching locations", 500)
+		return
+	}
+
+	dates, err := GetDates()
+	if err != nil {
+		http.Error(w, "error fetching dates", 500)
+		return
+	}
+
+	relations, err := GetRelations()
+	if err != nil {
+		http.Error(w, "error fetching relations", 500)
+		return
+	}
 }
