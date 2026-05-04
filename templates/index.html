@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+        <title> Groupie Tracker</title>
+        <link rel="stylesheet" href="/static/style.css"/>
+    </head>
+    <body>
+        <header>
+            <h1>Groupie Tracker</h1>
+            <form action="/search" method="GET" class="search-form">
+                <input type="text" name="q" placeholder="Search artist, member, album..." required />
+            </form>
+        </header>
+        <main class="card-grid">
+            {{range.}}
+            <a href="/artist?id={{.ID}}" class="card">
+                <img src="{{.Image}}" alt="{{.Name}}" loading="lazy"/>
+                <div class="card-body">
+                    <h2>{{.Name}}</h2>
+                    <p class="members">{{range .Members}}{{.}} &nbsp;{{end}}</p>
+                </div>
+            </a>
+            {{else}}
+            <p class="empty">No artists found.</p>
+        </main>
+    </body>
+</html>
