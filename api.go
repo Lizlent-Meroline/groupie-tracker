@@ -22,9 +22,34 @@ func FetchJSON(url string, target interface{}) error {
 	return json.NewDecoder(resp.Body).Decode(target)
 }
 
-// GetArtists() API call
+// --- Specific API calls ---
+
 func GetArtists() ([]Artist, error) {
 	var data []Artist
-	err := FetchJSON(baseURL+"artists", &data)
+	err := FetchJSON(baseURL+"/artists", &data)
 	return data, err
+}
+
+func GetLocations() ([]Locations, error) {
+	var data struct {
+		Index []Locations `json:"index"`
+	}
+	err := FetchJSON(baseURL+"/locations", &data)
+	return data.Index, err
+}
+
+func GetDates() ([]Dates, error) {
+	var data struct {
+		Index []Dates `json:"index"`
+	}
+	err := FetchJSON(baseURL+"/dates", &data)
+	return data.Index, err
+}
+
+func GetRelations() ([]Relation, error) {
+	var data struct {
+		Index []Relation `json:"index"`
+	}
+	err := FetchJSON(baseURL+"/relation", &data)
+	return data.Index, err
 }
