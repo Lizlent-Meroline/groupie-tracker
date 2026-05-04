@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>{{.Name}} - Groupie Tracker</title>
+        <link rel="stylesheet" href="/static/style.css"/>
+    </head>
+    <body>
+        <header> 
+            <a href="/" class="back"> ← Back</a>
+            <h1>{{.Name}}</h1>
+        </header>
+        <main class="detail">
+            <image src="{{.Image}}" alt="{{.Name}}" class="detail-img"/>
+            <section class="info-block">
+                <h2>Info</h2>
+                <table>
+                    <tr><th>Creation Year</th><td>{{.CreationDate}}</td></tr>
+                    <tr><th>First Album</th><td>{{.FirstAlbum}}</td></tr>
+                </table>
+            </section>
+
+            <section class="info-block">
+                <h2>Members</h2>
+                <ul>
+                    {{range.Members}}<li>{{.}}</li>{{end}}
+                </ul>
+            </section>
+            <section>
+                <h2>Concert Location &amp; Dates</h2>
+                {{if. DateLocations}}
+                <table class="concerts">
+                    <thead><tr><th>Location</th><th>Dates</th></tr></thead>
+                    <tbody>
+                        {{range $loc, $dates := .DatesLocations}}
+                        <tr>
+                            <td>{{$loc}}</td>
+                            <td>{{range $dates}}{{.}}<br/>{{end}}</td>
+                        </tr>
+                        {{end}}
+                    </tbody>
+                </table>
+                {{else}}
+                <p>No concert data available.</p>
+                {{end}}
+            </section>
+        </main>
+    </body>
+</html>
