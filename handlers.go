@@ -64,4 +64,15 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), http.StatusNotFound)
 		return
 	}
+
+	// --- generate html from template using artist data ---
+	
+	err = tmpl.ExecuteTemplate(w, "artist.html", details)
+	if err != nil {
+		http.Error(w, "Template error", 500)
+	}
+}
+
+func ErrorHandler(w http.ResponseWriter, r *http.Request) {
+	tmpl.ExecuteTemplate(w, "error.html", nil)
 }
