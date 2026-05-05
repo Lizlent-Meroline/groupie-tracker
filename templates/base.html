@@ -20,7 +20,7 @@
 <main class="card-grid">
     {{if .Results}}
         {{range .Results}}
-        <a href="/artist?id={{.ID}}" class="card">
+        <a href="/artist/{{.ID}}" class="card">
             <img src="{{.Image}}" alt="{{.Name}}" loading="lazy"/>
             <div class="card-body">
                 <h2>{{.Name}}</h2>
