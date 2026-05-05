@@ -15,7 +15,7 @@
         </header>
         <main class="card-grid">
             {{range.}}
-            <a href="/artist?id={{.ID}}" class="card">
+            <a href="/artist/{{.ID}}" class="card">
                 <img src="{{.Image}}" alt="{{.Name}}" loading="lazy"/>
                 <div class="card-body">
                     <h2>{{.Name}}</h2>
@@ -24,6 +24,7 @@
             </a>
             {{else}}
             <p class="empty">No artists found.</p>
+            {{end}}
         </main>
     </body>
 </html>
