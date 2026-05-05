@@ -46,6 +46,19 @@ header h1 { font-size: 1.6rem; color: #2ecc71; flex: 1; }
 .back { color: #2ecc71; text-decoration: none; font-weight: 600; }
 .back:hover { text-decoration: underline; }
 
+.home-btn {
+  padding: 0.5rem 1.2rem;
+  background: #2ecc71;
+  color: #0b0f0d;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-btn:hover { background: #27ae60; }
+
 /* Card grid */
 .card-grid {
   display: grid;
