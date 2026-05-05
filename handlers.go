@@ -68,6 +68,27 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func SearchHandler(w http.ResponseWriter, r *http.Request) {
+	query := r.URL.Query().Get("q")
+
+	if query == "" {
+		renderError(w, 400, "Search query is required")
+		return
+	}
+
+	artists, err := GetArtists()
+	if HandleErr(w, err, "Failed to load artists") {
+		return
+	}
+
+	// call to service layer
+	results := FilterArtists(artists, query)
+	err = tmpl.ExecuteTemplate(w, "index.html", results)
+	if err != nil {
+		renderError(w, 500, "Template error")
+	}
+}
+
 func renderError(w http.ResponseWriter, status int, message string) {
 	w.WriteHeader(status)
 	tmpl.ExecuteTemplate(w, "error.html", map[string]string{
