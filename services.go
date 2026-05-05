@@ -26,7 +26,7 @@ func BuildArtistDetails(
 	}
 
 	if !found {
-		return ArtistDetails{}, fmt.Errorf("artist not forund")
+		return ArtistDetails{}, fmt.Errorf("artist not found")
 	}
 
 	// 2. Find matching location data
