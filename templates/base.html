@@ -5,13 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Search: {{.Query}} — Groupie Tracker</title>
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/style.css?v=2">
 </head>
 <body>
 
 <header>
     <a href="/" class="back">← Home</a>
     <h1>Results for "{{.Query}}"</h1>
+    <a href="/" class="home-btn">Return Home</a>
     <form action="/search"method="GET" class="search-form">
         <input type="text" name="q" value="{{.Query}}" placeholder="Search artist...">
         <button type="submit">Search</button>
