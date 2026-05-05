@@ -70,7 +70,8 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 func renderError(w http.ResponseWriter, status int, message string) {
 	w.WriteHeader(status)
-	tmpl.ExecuteTemplate(w, "error.html", map[string]string{
+	tmpl.ExecuteTemplate(w, "error.html", map[string]interface{}{
+		"Code":    status,
 		"Message": message,
 	})
 }
