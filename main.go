@@ -13,6 +13,7 @@ func main() {
 	// Routes
 	http.HandleFunc("/", IndexHandler)
 	http.HandleFunc("/artist/", ArtistHandler)
+	http.HandleFunc("/search", SearchHandler)
 
 	// Start server
 	fmt.Println("Server running on http://localhost:8080")
