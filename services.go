@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
 
 // BuildArtistDetails assembles full data for one artist by ID
@@ -65,4 +66,31 @@ func BuildArtistDetails(
 	}
 
 	return result, nil
+}
+
+// Function to filter artists
+func FilterArtists(artists []Artist, query string) []Artist {
+	query = strings.ToLower(query)
+	var result []Artist
+
+	for _, a := range artists {
+		// Match artist name
+		if strings.Contains(strings.ToLower(a.Name), query) {
+			result = append(result, a)
+			continue
+		}
+		// Match members
+		for _, m := range a.Members {
+			if strings.Contains(strings.ToLower(m), query) {
+				result = append(result, a)
+				break
+			}
+		}
+		// Match album
+		if strings.Contains(strings.ToLower(a.FirstAlbum), query) {
+			result = append(result, a)
+		}
+	}
+
+	return result
 }
