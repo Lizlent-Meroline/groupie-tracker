@@ -3,20 +3,31 @@ package main
 import (
 	"html/template"
 	"net/http"
-	"strings"
 	"strconv"
+	"strings"
 )
 
-var tmpl = template.Must(template.ParseGlob("templates/*.html"))
+func parseTemplate(file string) (*template.Template, error) {
+	return template.ParseFiles("templates/" + file)
+}
 
 func IndexHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		renderError(w, 404, "Page not found")
+		return
+	}
+
 	artists, err := GetArtists()
 	if HandleErr(w, err, "Failed to load artists") {
 		return
 	}
 
-	err = tmpl.ExecuteTemplate(w, "index.html", artists)
+	t, err := parseTemplate("index.html")
 	if err != nil {
+		renderError(w, 500, "Template error")
+		return
+	}
+	if err = t.Execute(w, artists); err != nil {
 		renderError(w, 500, "Template error")
 	}
 }
@@ -62,8 +73,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 	// --- generate html from template using artist data ---
 
-	err = tmpl.ExecuteTemplate(w, "artist.html", details)
+	t, err := parseTemplate("artist.html")
 	if err != nil {
+		renderError(w, 500, "Template error")
+		return
+	}
+	if err = t.Execute(w, details); err != nil {
 		renderError(w, 500, "Template error")
 	}
 }
@@ -83,18 +98,34 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 
 	// call to service layer
 	results := FilterArtists(artists, query)
-	err = tmpl.ExecuteTemplate(w, "index.html", results)
+
+	t, err := parseTemplate("search.html")
+	if err != nil {
+		renderError(w, 500, "Template error")
+		return
+	}
+	err = t.Execute(w, struct {
+		Query   string
+		Results []Artist
+	}{Query: query, Results: results})
 	if err != nil {
 		renderError(w, 500, "Template error")
 	}
 }
 
 func renderError(w http.ResponseWriter, status int, message string) {
+	t, err := parseTemplate("error.html")
+	if err != nil {
+		http.Error(w, message, status)
+		return
+	}
 	w.WriteHeader(status)
-	tmpl.ExecuteTemplate(w, "error.html", map[string]interface{}{
+	if err := t.Execute(w, map[string]interface{}{
 		"Code":    status,
 		"Message": message,
-	})
+	}); err != nil {
+		http.Error(w, message, status)
+	}
 }
 
 func HandleErr(w http.ResponseWriter, err error, msg string) bool {
