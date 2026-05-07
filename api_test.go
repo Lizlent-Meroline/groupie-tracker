@@ -1,8 +1,13 @@
 package main
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestGetArtists(t *testing.T) {
+	// Use mock API client
+	globalAPIClient = &MockAPIClient{}
+	
 	artists, err := GetArtists()
 	if err != nil {
 		t.Fatalf("expected no error, got %v", err)
@@ -11,7 +16,10 @@ func TestGetArtists(t *testing.T) {
 		t.Fatalf("expected artists, got empty slice")
 	}
 }
+
 func TestGetLocations(t *testing.T) {
+	globalAPIClient = &MockAPIClient{}
+	
 	locations, err := GetLocations()
 	if err != nil {
 		t.Fatalf("expected no error, got %v", err)
@@ -22,6 +30,8 @@ func TestGetLocations(t *testing.T) {
 }
 
 func TestGetDates(t *testing.T) {
+	globalAPIClient = &MockAPIClient{}
+	
 	dates, err := GetDates()
 	if err != nil {
 		t.Fatalf("expected no error, got %v", err)
@@ -32,6 +42,8 @@ func TestGetDates(t *testing.T) {
 }
 
 func TestGetRelations(t *testing.T) {
+	globalAPIClient = &MockAPIClient{}
+	
 	relations, err := GetRelations()
 	if err != nil {
 		t.Fatalf("expected no error, got %v", err)
